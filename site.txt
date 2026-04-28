@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Autodrivus</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px;
+      background: #111;
+    }
+
+    .search {
+      text-align: center;
+      margin: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px;
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #resultado {
+      max-width: 600px;
+      margin: auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Autodrivus</h1>
+    <p>Informação que te move</p>
+  </header>
+
+  <section class="search">
+    <input id="carInput" placeholder="Ex: Gol 2012">
+    <button onclick="buscarCarro()">Buscar</button>
+  </section>
+
+  <section id="resultado"></section>
+
+  <script>
+    const database = {
+      "gol 2012": {
+        problemas: [
+          "Falha na bobina",
+          "Consumo alto",
+          "Barulho na suspensão"
+        ],
+        manutencoes: [
+          "Troca de óleo a cada 10.000 km",
+          "Verificar velas"
+        ]
+      }
+    };
+
+    function buscarCarro() {
+      const input = document.getElementById("carInput").value.toLowerCase();
+      const resultado = document.getElementById("resultado");
+
+      if (!database[input]) {
+        resultado.innerHTML = "Carro não encontrado";
+        return;
+      }
+
+      let html = `<h2>${input.toUpperCase()}</h2>`;
+
+      html += "<h3>Problemas:</h3><ul>";
+      database[input].problemas.forEach(p => {
+        html += `<li>${p}</li>`;
+      });
+
+      html += "</ul><h3>Manutenções:</h3><ul>";
+      database[input].manutencoes.forEach(m => {
+        html += `<li>${m}</li>`;
+      });
+
+      html += "</ul>";
+
+      resultado.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>
